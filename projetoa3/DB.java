@@ -22,8 +22,27 @@ public class DB {
             connection = DriverManager.getConnection("jdbc:sqlite:"+bancodados);
             statement = connection.createStatement();
             statement.setQueryTimeout(30);  // set timeout to 30 sec.
+            createIndexes();
         } catch (SQLException ex) {
             System.out.println("Erro de conexão!");
+        }
+    }
+
+    private void createIndexes() {
+        try {
+            // Indexes for 'funcionarios' table
+            statement.executeUpdate("CREATE INDEX IF NOT EXISTS idx_funcionarios_id ON funcionarios(id)");
+            statement.executeUpdate("CREATE INDEX IF NOT EXISTS idx_funcionarios_nome ON funcionarios(nome)");
+
+            // Indexes for 'produtos' table
+            statement.executeUpdate("CREATE INDEX IF NOT EXISTS idx_produtos_codigo ON produtos(codigo)");
+            statement.executeUpdate("CREATE INDEX IF NOT EXISTS idx_produtos_nome ON produtos(nome)");
+
+            // Indexes for 'usuarios' table
+            statement.executeUpdate("CREATE INDEX IF NOT EXISTS idx_usuarios_id ON usuarios(id)");
+            statement.executeUpdate("CREATE INDEX IF NOT EXISTS idx_usuarios_usuario_senha ON usuarios(usuario, senha)");
+        } catch (SQLException ex) {
+            System.out.println("Erro ao criar índices: " + ex.getMessage());
         }
     }
     
